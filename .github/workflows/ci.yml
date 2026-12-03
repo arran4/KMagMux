@@ -292,7 +292,7 @@ jobs:
             if rpm -q libkddockwidgets-qt6-3 >/dev/null 2>&1; then
               zypper --no-refresh remove -y libkddockwidgets-qt6-3
             fi
-            for i in {1..5}; do zypper --no-gpg-checks refresh && zypper install -y --no-recommends --allow-vendor-change cmake gcc-c++ make kf6-kwallet-devel kf6-kxmlgui-devel kf6-ki18n-devel kf6-kcoreaddons-devel kf6-kconfig-devel kf6-kconfigwidgets-devel cppcheck clang-tools git && break || { echo "zypper attempt $i failed"; if [ $i -lt 5 ]; then sleep 10; else exit 1; fi; }; done
+            for i in {1..5}; do zypper --no-gpg-checks refresh && zypper install -y --no-recommends --allow-vendor-change cmake libexpat1 gcc-c++ make kf6-kwallet-devel kf6-kxmlgui-devel kf6-ki18n-devel kf6-kcoreaddons-devel kf6-kconfig-devel kf6-kconfigwidgets-devel cppcheck clang-tools git && break || { echo "zypper attempt $i failed"; if [ $i -lt 5 ]; then sleep 10; else exit 1; fi; }; done
             cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
             find src \( -name '*.cpp' -o -name '*.cc' -o -name '*.h' -o -name '*.hpp' \) -print0 | xargs -0 -r clang-format --dry-run --Werror
             cppcheck --enable=all --error-exitcode=1 --suppress=missingIncludeSystem --suppress=unusedFunction --suppress=unknownMacro --suppress=unmatchedSuppression --check-level=exhaustive -I src/ src/ -Dslots= -Dsignals=protected -DQ_SIGNALS=protected -DQ_SLOTS= -DQ_OBJECT= -DQ_DECLARE_METATYPE\(x\)= -Demit= -DQ_PLUGIN_METADATA\(x\)=
@@ -326,7 +326,7 @@ jobs:
             if rpm -q libkddockwidgets-qt6-3 >/dev/null 2>&1; then
               zypper --no-refresh remove -y libkddockwidgets-qt6-3
             fi
-            for i in {1..5}; do zypper --no-gpg-checks refresh && zypper install -y --no-recommends --allow-vendor-change cmake gcc-c++ make kf6-kwallet-devel kf6-kxmlgui-devel kf6-ki18n-devel kf6-kcoreaddons-devel kf6-kconfig-devel kf6-kconfigwidgets-devel cppcheck clang-tools git && break || { echo "zypper attempt $i failed"; if [ $i -lt 5 ]; then sleep 10; else exit 1; fi; }; done
+            for i in {1..5}; do zypper --no-gpg-checks refresh && zypper install -y --no-recommends --allow-vendor-change cmake libexpat1 gcc-c++ make kf6-kwallet-devel kf6-kxmlgui-devel kf6-ki18n-devel kf6-kcoreaddons-devel kf6-kconfig-devel kf6-kconfigwidgets-devel cppcheck clang-tools git && break || { echo "zypper attempt $i failed"; if [ $i -lt 5 ]; then sleep 10; else exit 1; fi; }; done
             cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
             cmake --build build -j$(nproc)
       - name: Upload build artifacts
@@ -368,7 +368,11 @@ jobs:
             if rpm -q libkddockwidgets-qt6-3 >/dev/null 2>&1; then
               zypper --no-refresh remove -y libkddockwidgets-qt6-3
             fi
-            for i in {1..5}; do zypper --no-gpg-checks refresh && zypper install -y --no-recommends --allow-vendor-change cmake gcc-c++ make kf6-kwallet-devel kf6-kxmlgui-devel kf6-ki18n-devel kf6-kcoreaddons-devel kf6-kconfig-devel kf6-kconfigwidgets-devel cppcheck clang-tools git && break || { echo "zypper attempt $i failed"; if [ $i -lt 5 ]; then sleep 10; else exit 1; fi; }; done
+            for i in {1..5}; do zypper --no-gpg-checks refresh && zypper install -y --no-recommends --allow-vendor-change cmake libexpat1 gcc-c++ make kf6-kwallet-devel kf6-kxmlgui-devel kf6-ki18n-devel kf6-kcoreaddons-devel kf6-kconfig-devel kf6-kconfigwidgets-devel cppcheck clang-tools git && break || { echo "zypper attempt $i failed"; if [ $i -lt 5 ]; then sleep 10; else exit 1; fi; }; done
+            # CTest uses Expat symbols that can be newer than the base image.
+            # Check the upgraded runtime before attempting the test suite.
+            rpm -q cmake cmake-full libexpat1
+            LD_BIND_NOW=1 ctest --version
             cd build
             chmod +x tests/core/* || true
             chmod +x tests/plugins/localprogram/* || true
@@ -398,7 +402,7 @@ jobs:
           options: -v ${{ github.workspace }}:/workspace -w /workspace -e GITHUB_WORKSPACE=/workspace --user root
           run: |
             set -e
-            for i in {1..5}; do zypper --no-gpg-checks refresh && zypper install -y --no-recommends --allow-vendor-change cmake gcc-c++ make clang-tools git kf6-kwallet-devel kf6-kxmlgui-devel kf6-ki18n-devel kf6-kcoreaddons-devel kf6-kconfig-devel kf6-kconfigwidgets-devel jq && break || { echo "zypper attempt $i failed"; if [ $i -lt 5 ]; then sleep 10; else exit 1; fi; }; done
+            for i in {1..5}; do zypper --no-gpg-checks refresh && zypper install -y --no-recommends --allow-vendor-change cmake libexpat1 gcc-c++ make clang-tools git kf6-kwallet-devel kf6-kxmlgui-devel kf6-ki18n-devel kf6-kcoreaddons-devel kf6-kconfig-devel kf6-kconfigwidgets-devel jq && break || { echo "zypper attempt $i failed"; if [ $i -lt 5 ]; then sleep 10; else exit 1; fi; }; done
             git config --global --add safe.directory "$GITHUB_WORKSPACE"
             cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
             find src -name '*.cpp' -o -name '*.h' -o -name '*.hpp' | xargs -r clang-format -i || true
