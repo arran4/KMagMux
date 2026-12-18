@@ -35,7 +35,7 @@ are separate from the status-bar totals. Opening a tab clears its indicator;
 arrivals in the active tab are already seen. Existing items at startup and
 unchanged refreshes do not generate indicators. Unseen tracking lasts for the
 current application session.
-![Batch review with direct processing](screenshots/12-batch-review.png)
+![Batch review dialog with three selectable demo items and Add to Inbox and Process actions](screenshots/batch-review.png)
 
 ![Status totals and unseen Inbox indicator](screenshots/11-state-indicators.png)
 
@@ -49,7 +49,7 @@ When you process items from the Inbox, you can select specific destination conne
 
 ### Queue Management
 Items being processed are placed in the Queue, allowing you to monitor their status as they are dispatched to the selected connectors.
-![Queue](screenshots/08-queue.png)
+![Queue with queued, scheduled and held demo items](screenshots/queue.png)
 
 ### Done and Archive
 Successfully dispatched items are moved to the Done tab. You can configure KMagMux to automatically archive these items after a certain period.
