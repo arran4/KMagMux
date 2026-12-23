@@ -334,6 +334,7 @@ jobs:
         with:
           name: build-artifacts
           path: build/
+          retention-days: 1
   cpp-qt-test:
     name: Qt/C++ test
     needs: [route, discover, cpp-qt-build]
