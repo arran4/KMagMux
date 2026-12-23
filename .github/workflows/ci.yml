@@ -289,7 +289,8 @@ jobs:
           run: |
             set -e
             sed -i 's|http://download.opensuse.org/|https://download.opensuse.org/|g' /etc/zypp/repos.d/*.repo
-            sed -i -E 's/^[[:space:]#]*download\.use_geoip_mirror[[:space:]]*=.*/download.use_geoip_mirror = false/' /etc/zypp/zypp.conf
+            export ZYPP_CONF=/tmp/ci-zypp.conf
+            printf '[main]\ndownload.use_geoip_mirror = false\n' > "$ZYPP_CONF"
             for i in {1..5}; do zypper --gpg-auto-import-keys refresh && zypper install -y --no-recommends cmake cmake-full libexpat1 gcc-c++ make qt6-base-common-devel qt6-core-devel qt6-gui-devel qt6-widgets-devel qt6-network-devel qt6-concurrent-devel qt6-test-devel kf6-kwallet-devel kf6-kxmlgui-devel kf6-ki18n-devel kf6-kcoreaddons-devel kf6-kconfig-devel kf6-kconfigwidgets-devel cppcheck clang-tools git && break || { echo "zypper attempt $i failed"; if [ $i -lt 5 ]; then sleep 10; else exit 1; fi; }; done
             cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
             find src \( -name '*.cpp' -o -name '*.cc' -o -name '*.h' -o -name '*.hpp' \) -print0 | xargs -0 -r clang-format --dry-run --Werror
@@ -320,7 +321,8 @@ jobs:
           run: |
             set -e
             sed -i 's|http://download.opensuse.org/|https://download.opensuse.org/|g' /etc/zypp/repos.d/*.repo
-            sed -i -E 's/^[[:space:]#]*download\.use_geoip_mirror[[:space:]]*=.*/download.use_geoip_mirror = false/' /etc/zypp/zypp.conf
+            export ZYPP_CONF=/tmp/ci-zypp.conf
+            printf '[main]\ndownload.use_geoip_mirror = false\n' > "$ZYPP_CONF"
             for i in {1..5}; do zypper --gpg-auto-import-keys refresh && zypper install -y --no-recommends cmake cmake-full libexpat1 gcc-c++ make qt6-base-common-devel qt6-core-devel qt6-gui-devel qt6-widgets-devel qt6-network-devel qt6-concurrent-devel qt6-test-devel kf6-kwallet-devel kf6-kxmlgui-devel kf6-ki18n-devel kf6-kcoreaddons-devel kf6-kconfig-devel kf6-kconfigwidgets-devel cppcheck clang-tools git && break || { echo "zypper attempt $i failed"; if [ $i -lt 5 ]; then sleep 10; else exit 1; fi; }; done
             cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
             cmake --build build -j$(nproc)
@@ -360,7 +362,8 @@ jobs:
           run: |
             set -e
             sed -i 's|http://download.opensuse.org/|https://download.opensuse.org/|g' /etc/zypp/repos.d/*.repo
-            sed -i -E 's/^[[:space:]#]*download\.use_geoip_mirror[[:space:]]*=.*/download.use_geoip_mirror = false/' /etc/zypp/zypp.conf
+            export ZYPP_CONF=/tmp/ci-zypp.conf
+            printf '[main]\ndownload.use_geoip_mirror = false\n' > "$ZYPP_CONF"
             for i in {1..5}; do zypper --gpg-auto-import-keys refresh && zypper install -y --no-recommends cmake cmake-full libexpat1 gcc-c++ make qt6-base-common-devel qt6-core-devel qt6-gui-devel qt6-widgets-devel qt6-network-devel qt6-concurrent-devel qt6-test-devel kf6-kwallet-devel kf6-kxmlgui-devel kf6-ki18n-devel kf6-kcoreaddons-devel kf6-kconfig-devel kf6-kconfigwidgets-devel cppcheck clang-tools git && break || { echo "zypper attempt $i failed"; if [ $i -lt 5 ]; then sleep 10; else exit 1; fi; }; done
             # CTest uses Expat symbols that can be newer than the base image.
             # Check the upgraded runtime before attempting the test suite.
@@ -396,7 +399,8 @@ jobs:
           run: |
             set -e
             sed -i 's|http://download.opensuse.org/|https://download.opensuse.org/|g' /etc/zypp/repos.d/*.repo
-            sed -i -E 's/^[[:space:]#]*download\.use_geoip_mirror[[:space:]]*=.*/download.use_geoip_mirror = false/' /etc/zypp/zypp.conf
+            export ZYPP_CONF=/tmp/ci-zypp.conf
+            printf '[main]\ndownload.use_geoip_mirror = false\n' > "$ZYPP_CONF"
             for i in {1..5}; do zypper --gpg-auto-import-keys refresh && zypper install -y --no-recommends cmake cmake-full libexpat1 gcc-c++ make qt6-base-common-devel qt6-core-devel qt6-gui-devel qt6-widgets-devel qt6-network-devel qt6-concurrent-devel qt6-test-devel clang-tools git kf6-kwallet-devel kf6-kxmlgui-devel kf6-ki18n-devel kf6-kcoreaddons-devel kf6-kconfig-devel kf6-kconfigwidgets-devel jq && break || { echo "zypper attempt $i failed"; if [ $i -lt 5 ]; then sleep 10; else exit 1; fi; }; done
             git config --global --add safe.directory "$GITHUB_WORKSPACE"
             cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
